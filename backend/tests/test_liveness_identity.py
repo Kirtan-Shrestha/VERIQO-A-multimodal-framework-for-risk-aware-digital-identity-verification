@@ -118,7 +118,7 @@ def test_all_layers_pass_is_verified():
     (dict(face_status=FaceMatch.UNCERTAIN, similarity=0.27), KycStatus.MANUAL_REVIEW_REQUIRED),
     (dict(liveness=LivenessResult(LivenessStatus.FAIL, 0.9, reasons=["screen"])), KycStatus.SUSPICIOUS),   # replay / photo attack
     (dict(liveness=LivenessResult(LivenessStatus.UNCERTAIN, 0.5)), KycStatus.MANUAL_REVIEW_REQUIRED),
-    (dict(deepfake=DeepfakeResult(0.9, "HIGH", reasons=["swap"])), KycStatus.SUSPICIOUS),             # face swap
+    (dict(deepfake=DeepfakeResult(0.9, "HIGH", reasons=["swap"])), KycStatus.MANUAL_REVIEW_REQUIRED), # face alteration needs human review
     (dict(deepfake=DeepfakeResult(0.5, "REVIEW")), KycStatus.MANUAL_REVIEW_REQUIRED),
     (dict(face_status=None, capture_issue="No face detected in live capture"), KycStatus.MANUAL_REVIEW_REQUIRED),
     (dict(extra_tamper_flags=["Photo printed on the card does not match the photo in the Aadhaar QR code"]), KycStatus.SUSPICIOUS),
